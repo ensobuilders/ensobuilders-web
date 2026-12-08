@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Frame from '../components/Frame.astro';
+import { method as t } from '../content/site';
+const howto = {
+  '@type': 'HowTo',
+  name: 'The Total Build System',
+  step: t.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text })),
+};
+---
+<Base title={t.title} description={t.description} jsonLd={[howto]}>
+  <section class="wrap pt-16 md:pt-24 pb-16">
+    <p class="label text-bronze-deep mb-8">{t.label}</p>
+    <h1 class="text-[2.9rem] md:text-7xl lg:text-[5.4rem] leading-[1.02] max-w-4xl">{t.h1}</h1>
+    <p class="mt-8 text-lg md:text-xl text-grey-deep max-w-2xl">{t.lead}</p>
+  </section>
+  <section class="wrap pb-24 md:pb-32">
+    <ol class="border-b border-line">
+      {t.steps.map((s) => (
+        <li class="reveal grid gap-6 md:grid-cols-12 border-t border-line py-12">
+          <p class="md:col-span-1 text-4xl font-light text-bronze-deep">{s.n}</p>
+          <h2 class="md:col-span-4 text-3xl md:text-4xl">{s.title}</h2>
+          <div class="md:col-span-6 md:col-start-7">
+            <p class="text-lg text-grey-deep">{s.text}</p>
+            <p class="mt-5 text-sm"><span class="label text-bronze-deep mr-3">{t.receive}</span>{s.receive}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="bg-sand"><div class="wrap py-24 md:py-32 grid gap-10 md:grid-cols-12">
+    <div class="md:col-span-6 reveal"><SectionHead label={t.change.label} h2={t.change.h2} /></div>
+    <p class="md:col-span-5 md:col-start-8 text-lg text-grey-deep md:pt-14 reveal">{t.change.text}</p>
+  </div></section>
+  <section class="wrap py-24 md:py-32 grid gap-12 md:grid-cols-12 items-center">
+    <Frame class="md:col-span-4 reveal" ratio="4/5" caption="Portrait to come" />
+    <div class="md:col-span-6 md:col-start-6 reveal">
+      <p class="label text-bronze-deep mb-6">{t.founder.label}</p>
+      <h2 class="text-4xl">{t.founder.name}</h2>
+      <p class="mt-2 label text-grey-deep">{t.founder.role}</p>
+      <p class="mt-8 text-lg text-grey-deep">{t.founder.bio}</p>
+    </div>
+  </section>
+  <CtaBand {...t.cta} />
+</Base>

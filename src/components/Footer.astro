@@ -1,0 +1,33 @@
+---
+import { site, nav } from '../content/site';
+import { routes } from '../i18n/routes';
+const year = new Date().getFullYear();
+---
+<footer class="on-dark bg-charcoal text-limestone">
+  <div class="wrap py-20 md:py-24 grid gap-14 md:grid-cols-12">
+    <div class="md:col-span-4">
+      <img src="/brand/enso-vertical-on-dark.svg" alt="ENSŌ Builders" width="120" height="140" class="w-[104px] h-auto" />
+      <p class="mt-8 text-mist max-w-xs">{site.tagline}</p>
+    </div>
+    <div class="md:col-span-3 md:col-start-6">
+      <p class="label text-bronze mb-5">Pages</p>
+      <ul class="space-y-2.5">
+        {nav.map((n) => <li><a href={routes[n.key]} class="link-line">{n.label}</a></li>)}
+        <li><a href={routes.enquiry} class="link-line">Project enquiry</a></li>
+        <li><a href={routes.partners} class="link-line">For estate agents</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-4">
+      <p class="label text-bronze mb-5">Contact</p>
+      <p><a href={`mailto:${site.email}`} class="link-line">{site.email}</a></p>
+      {site.phone && <p class="mt-2"><a href={`tel:${site.phone.replace(/\s/g, '')}`} class="link-line">{site.phone}</a></p>}
+      <p class="mt-6 text-mist">{site.areaSpan}<br />Costa del Sol, Spain</p>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="wrap py-6 flex flex-col md:flex-row gap-3 justify-between text-sm text-mist">
+      <p>© {year} {site.legalName}</p>
+      <p class="flex gap-6"><a href={routes.legal} class="link-line">Legal notice</a><a href={routes.privacy} class="link-line">Privacy policy</a></p>
+    </div>
+  </div>
+</footer>

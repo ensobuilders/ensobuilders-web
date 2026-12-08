@@ -1,0 +1,17 @@
+---
+import { routes } from '../i18n/routes';
+interface Props { h2: string; text: string; button: string }
+const { h2, text, button } = Astro.props;
+---
+<section class="bg-sand border-t border-line">
+  <div class="wrap py-24 md:py-32 grid gap-10 md:grid-cols-12 items-end">
+    <div class="md:col-span-7">
+      <img src="/brand/enso-isotype.svg" alt="" width="44" height="44" class="mb-10 w-11 h-11" />
+      <h2 class="text-4xl md:text-6xl">{h2}</h2>
+      <p class="mt-6 text-lg text-grey-deep max-w-xl">{text}</p>
+    </div>
+    <div class="md:col-span-5 md:justify-self-end">
+      <a href={routes.enquiry} class="btn btn-primary arrow">{button}</a>
+    </div>
+  </div>
+</section>

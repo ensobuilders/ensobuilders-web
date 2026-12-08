@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /partners
+Disallow: /enquiry/thank-you
+Disallow: /api/
+
+Sitemap: https://ensobuilders.es/sitemap-index.xml

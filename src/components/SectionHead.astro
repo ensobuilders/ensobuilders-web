@@ -1,0 +1,8 @@
+---
+interface Props { label?: string; h2: string; dark?: boolean; class?: string }
+const { label, h2, dark = false, class: cls = '' } = Astro.props;
+---
+<div class:list={['max-w-3xl', cls]}>
+  {label && <p class:list={['label mb-6 flex items-center gap-4', dark ? 'text-bronze' : 'text-bronze-deep']}><span class="inline-block w-8 h-px bg-current" aria-hidden="true"></span>{label}</p>}
+  <h2 class="text-3xl md:text-5xl">{h2}</h2>
+</div>

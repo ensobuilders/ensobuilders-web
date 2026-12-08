@@ -1,0 +1,15 @@
+---
+interface Item { title: string; text: string; n?: string }
+interface Props { items: Item[]; cols?: 2 | 3 | 4; numbered?: boolean }
+const { items, cols = 3, numbered = false } = Astro.props;
+const colClass = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-2 lg:grid-cols-3', 4: 'md:grid-cols-2 lg:grid-cols-4' }[cols];
+---
+<ul class:list={['grid gap-x-10 gap-y-12 mt-14 md:mt-20', colClass]}>
+  {items.map((it, i) => (
+    <li class="reveal border-t border-line pt-7">
+      {numbered && <p class="label text-bronze-deep mb-4">{it.n ?? String(i + 1).padStart(2, '0')}</p>}
+      <h3 class="text-2xl font-normal tracking-tight">{it.title}</h3>
+      <p class="mt-3 text-grey-deep">{it.text}</p>
+    </li>
+  ))}
+</ul>

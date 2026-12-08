@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "@fontsource/montserrat/500.css";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+/* ENSŌ Builders — tokens from the definitive logo (Drive, 28-11-2026).
+   Contrast measured against Limestone #F5F3EE unless stated. */
+@theme {
+  --color-charcoal: #22262A;     /* 13.7:1 — text, buttons, dark sections */
+  --color-charcoal-soft: #2E3338;/* dark section variation */
+  --color-bronze: #B1835E;       /* logo bronze — ensō, rules, details; text only on charcoal (4.6:1) */
+  --color-bronze-deep: #8A603F;  /* 5.0:1 — bronze-coloured labels/links on light */
+  --color-grey: #7A756F;         /* logo descriptor grey — large elements only */
+  --color-grey-deep: #5F5A54;    /* 6.2:1 — secondary text */
+  --color-mist: #B4AEA6;         /* secondary text on charcoal (6.9:1) */
+  --color-limestone: #F5F3EE;    /* main background */
+  --color-sand: #EAE6DD;         /* alternate sections */
+  --color-line: #D9D4C9;         /* hairlines on light */
+
+  --font-sans: "Plus Jakarta Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-label: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-limestone); color: var(--color-charcoal); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+  body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.7; font-weight: 400; }
+  h1, h2, h3 { font-family: var(--font-sans); font-weight: 300; letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-charcoal); color: var(--color-limestone); }
+  :focus-visible { outline: 2px solid var(--color-charcoal); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-limestone); }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 82rem; margin-inline: auto; padding-inline: 1.5rem; }
+  @media (min-width: 768px) { .wrap { padding-inline: 3rem; } }
+  .label { font-family: var(--font-label); font-weight: 500; font-size: .72rem; letter-spacing: .28em; text-transform: uppercase; line-height: 1.4; }
+  .btn { display: inline-flex; align-items: center; gap: .9rem; padding: 1.05rem 1.7rem; font-family: var(--font-label); font-weight: 500; font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
+  .btn-primary { background: var(--color-charcoal); color: var(--color-limestone); }
+  .btn-primary:hover { background: #000; }
+  .on-dark .btn-primary { background: var(--color-limestone); color: var(--color-charcoal); }
+  .on-dark .btn-primary:hover { background: #fff; }
+  .btn-ghost { border: 1px solid currentColor; }
+  .btn-ghost:hover { background: var(--color-charcoal); color: var(--color-limestone); border-color: var(--color-charcoal); }
+  .link-line { background-image: linear-gradient(var(--color-bronze), var(--color-bronze)); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .35s ease; }
+  .link-line:hover, .link-line[aria-current="page"] { background-size: 100% 1px; }
+  .arrow::after { content: "→"; font-family: var(--font-sans); letter-spacing: 0; transition: transform .25s ease; display: inline-block; }
+  .arrow:hover::after { transform: translateX(4px); }
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.is-in { opacity: 1; transform: none; }
+  .no-js .reveal { opacity: 1; transform: none; }
+}

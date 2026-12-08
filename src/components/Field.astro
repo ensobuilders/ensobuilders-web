@@ -1,0 +1,13 @@
+---
+interface Props { label: string; name: string; type?: string; required?: boolean; placeholder?: string; hint?: string; autocomplete?: string; textarea?: boolean; inputmode?: string }
+const { label, name, type = 'text', required = false, placeholder, hint, autocomplete, textarea = false, inputmode } = Astro.props;
+const id = `f-${name}`;
+const base = 'mt-2 w-full bg-white border border-line px-4 py-3.5 text-charcoal placeholder:text-grey focus:border-charcoal focus:outline-none transition-colors';
+---
+<div>
+  <label for={id} class="label text-charcoal">{label}{!required && <span class="text-grey-deep normal-case tracking-normal font-normal"> · optional</span>}</label>
+  {textarea
+    ? <textarea id={id} name={name} rows="5" required={required} placeholder={placeholder} class={base}></textarea>
+    : <input id={id} name={name} type={type} required={required} placeholder={placeholder} autocomplete={autocomplete} inputmode={inputmode} class={base} />}
+  {hint && <p class="mt-1.5 text-sm text-grey-deep">{hint}</p>}
+</div>

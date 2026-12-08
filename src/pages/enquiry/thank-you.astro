@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { thanks as t } from '../../content/site';
+---
+<Base title={t.title} description={t.text} noindex>
+  <section class="wrap py-32 md:py-44 max-w-3xl">
+    <img src="/brand/enso-isotype.svg" alt="" width="56" height="56" class="w-14 h-14 mb-12" />
+    <h1 class="text-4xl md:text-6xl">{t.h1}</h1>
+    <p class="mt-8 text-lg text-grey-deep">{t.text}</p>
+    <a href="/" class="mt-12 btn btn-ghost">{t.back}</a>
+  </section>
+</Base>

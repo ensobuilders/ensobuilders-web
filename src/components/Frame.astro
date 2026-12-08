@@ -1,0 +1,29 @@
+---
+/**
+ * Image slot. Until ENSŌ has authorised project photography or its own renders,
+ * it shows a quiet placeholder with an honest caption. Pass `src` (an imported
+ * image from src/assets) to render an optimised <Image> instead.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { pending } from '../content/site';
+interface Props { src?: ImageMetadata; alt?: string; ratio?: string; class?: string; eager?: boolean; tone?: 'sand' | 'dark'; caption?: string }
+const { src, alt = '', ratio = '4/5', class: cls = '', eager = false, tone = 'sand', caption } = Astro.props;
+---
+<figure class:list={['relative overflow-hidden', cls]} style={`aspect-ratio:${ratio}`}>
+  {src ? (
+    <Image src={src} alt={alt} class="absolute inset-0 w-full h-full object-cover" widths={[640, 960, 1440, 1920]} sizes="(min-width: 1024px) 50vw, 100vw" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+  ) : (
+    <div class:list={['absolute inset-0', tone === 'dark' ? 'bg-charcoal-soft' : 'bg-sand']} aria-hidden="true">
+      <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+        <g stroke={tone === 'dark' ? '#3A4046' : '#DDD8CD'} stroke-width="0.15" fill="none">
+          <path d="M0 33.3H100M0 66.6H100M33.3 0V100M66.6 0V100" />
+        </g>
+      </svg>
+      <img src="/brand/enso-isotype.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[22%] opacity-25" />
+    </div>
+  )}
+  {(caption || !src) && (
+    <figcaption class:list={['absolute left-4 bottom-4 label !text-[.62rem]', tone === 'dark' ? 'text-mist' : 'text-grey-deep']}>{caption ?? pending}</figcaption>
+  )}
+</figure>

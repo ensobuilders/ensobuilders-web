@@ -1,0 +1,18 @@
+---
+/** Radio group rendered as selectable tiles. */
+interface Props { legend: string; name: string; options: Record<string, string>; hint?: string; cols?: string }
+const { legend, name, options, hint, cols = 'sm:grid-cols-2' } = Astro.props;
+---
+<fieldset>
+  <legend class="label text-charcoal">{legend}</legend>
+  {hint && <p class="mt-1.5 text-sm text-grey-deep">{hint}</p>}
+  <div class:list={['mt-3 grid gap-2', cols]}>
+    {Object.entries(options).map(([value, text], i) => (
+      <label class="relative flex items-center gap-3 bg-white border border-line px-4 py-3.5 cursor-pointer hover:border-grey has-[:checked]:border-charcoal has-[:checked]:bg-limestone has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-charcoal transition-colors">
+        <input type="radio" name={name} value={value} required={i === 0} class="peer sr-only" />
+        <span class="w-3.5 h-3.5 rounded-full border border-grey peer-checked:border-[4px] peer-checked:border-charcoal shrink-0" aria-hidden="true"></span>
+        <span>{text}</span>
+      </label>
+    ))}
+  </div>
+</fieldset>

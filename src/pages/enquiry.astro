@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { enquiry as t, site } from '../content/site';
+---
+<Base title={t.title} description={t.description}>
+  <section class="wrap pt-16 md:pt-24 pb-24 md:pb-32 grid gap-16 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-32">
+        <p class="label text-bronze-deep mb-8">{t.label}</p>
+        <h1 class="text-[2.6rem] md:text-6xl leading-[1.05]">{t.h1}</h1>
+        <p class="mt-8 text-lg text-grey-deep">{t.lead}</p>
+        <div class="mt-12 border-t border-line pt-8">
+          <h2 class="label text-charcoal mb-5">{t.aside.h2}</h2>
+          <ul class="space-y-4 text-grey-deep">{t.aside.items.map((i) => <li class="pl-5 relative before:absolute before:left-0 before:top-[.8em] before:w-2 before:h-px before:bg-bronze">{i}</li>)}</ul>
+          <p class="mt-8 text-sm text-grey-deep">Prefer email? <a href={`mailto:${site.email}`} class="underline underline-offset-2 text-charcoal">{site.email}</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-7 lg:col-start-6"><EnquiryForm /></div>
+  </section>
+</Base>

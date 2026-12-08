@@ -1,0 +1,73 @@
+---
+import Field from './Field.astro';
+import Choice from './Choice.astro';
+import { form as f, site } from '../content/site';
+interface Props { variant?: 'project' | 'partner' }
+const { variant = 'project' } = Astro.props;
+const locations = Object.fromEntries([...site.areas.map((a) => [a, a]), ['other', f.location.other]]);
+---
+<form method="post" action="/api/enquiry" class="enquiry-form space-y-9" data-variant={variant}>
+  <input type="hidden" name="form" value={variant} />
+  <div class="hidden" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+  {variant === 'project' ? (
+    <>
+      <Choice legend={f.profile.label} name="profile" options={f.profile.options} cols="sm:grid-cols-3" />
+      <Choice legend={f.location.label} name="location" options={locations} cols="sm:grid-cols-2 lg:grid-cols-3" />
+      <Choice legend={f.scope.label} name="scope" options={f.scope.options} />
+      <Choice legend={f.budget.label} name="budget" options={f.budget.options} hint={f.budget.hint} cols="sm:grid-cols-2 lg:grid-cols-3" />
+      <Choice legend={f.status.label} name="status" options={f.status.options} cols="sm:grid-cols-3" />
+      <div class="grid gap-6 md:grid-cols-2">
+        <Field label={f.away.label} name="away" placeholder={f.away.placeholder} />
+        <Field label={f.start.label} name="start" placeholder={f.start.placeholder} />
+      </div>
+    </>
+  ) : (
+    <>
+      <div class="grid gap-6 md:grid-cols-2">
+        <Field label={f.agency} name="agency" required autocomplete="organization" />
+        <Field label={f.listing} name="listing" type="url" required placeholder="https://" />
+      </div>
+      <Choice legend={f.location.label} name="location" options={locations} cols="sm:grid-cols-2 lg:grid-cols-3" />
+      <Field label={f.objective} name="objective" textarea required placeholder={f.objectivePlaceholder} />
+      <Choice legend={f.urgency.label} name="urgency" options={f.urgency.options} cols="sm:grid-cols-3" />
+    </>
+  )}
+
+  <div class="grid gap-6 md:grid-cols-2 pt-2">
+    <Field label={f.name} name="name" required autocomplete="name" />
+    <Field label={f.email} name="email" type="email" required autocomplete="email" />
+    <Field label={f.phone} name="phone" type="tel" required autocomplete="tel" inputmode="tel" hint={f.phoneHint} />
+    {variant === 'project' && <Field label={f.country.label} name="country" placeholder={f.country.placeholder} autocomplete="country-name" />}
+  </div>
+  {variant === 'project' && <Field label={f.notes} name="notes" textarea placeholder={f.notesPlaceholder} />}
+
+  <label class="flex gap-3 items-start text-sm text-grey-deep">
+    <input type="checkbox" name="consent" value="yes" required class="mt-1 accent-charcoal w-4 h-4" />
+    <span>{f.consent} <a href="/privacy-policy" class="underline underline-offset-2">privacy policy</a>.</span>
+  </label>
+
+  <div class="flex flex-wrap items-center gap-6">
+    <button type="submit" class="btn btn-primary arrow" data-label={variant === 'project' ? f.submit : f.submitPartner} data-sending={f.sending}>{variant === 'project' ? f.submit : f.submitPartner}</button>
+    <p class="form-error hidden text-sm text-charcoal" role="alert">{f.error} <a href={`mailto:${site.email}`} class="underline">{site.email}</a>.</p>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.enquiry-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const err = form.querySelector<HTMLElement>('.form-error')!;
+      btn.disabled = true; btn.textContent = btn.dataset.sending ?? '…'; err.classList.add('hidden');
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || 'failed');
+        window.location.assign(data.redirect || '/enquiry/thank-you');
+      } catch {
+        err.classList.remove('hidden'); btn.disabled = false; btn.textContent = btn.dataset.label ?? 'Send';
+      }
+    });
+  });
+</script>

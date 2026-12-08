@@ -4,4 +4,4 @@ Disallow: /partners
 Disallow: /enquiry/thank-you
 Disallow: /api/
 
-Sitemap: https://ensobuilders.es/sitemap-index.xml
+Sitemap: https://www.ensobuilders.es/sitemap-index.xml

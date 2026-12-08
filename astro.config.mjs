@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // Change SITE_URL in Vercel env if the domain changes (e.g. ensobuilders.com).
-const site = process.env.SITE_URL ?? 'https://ensobuilders.es';
+const site = process.env.SITE_URL ?? 'https://www.ensobuilders.es';
 
 export default defineConfig({
   site,

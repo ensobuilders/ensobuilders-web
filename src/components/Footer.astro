@@ -1,23 +1,32 @@
 ---
-import { site, nav } from '../content/site';
+import { site } from '../content/site';
+import { services } from '../content/services';
+import { areas } from '../content/areas';
 import { routes } from '../i18n/routes';
 const year = new Date().getFullYear();
 ---
 <footer class="on-dark bg-charcoal text-limestone">
   <div class="wrap py-20 md:py-24 grid gap-14 md:grid-cols-12">
-    <div class="md:col-span-4">
+    <div class="md:col-span-3">
       <img src="/brand/enso-vertical-on-dark.svg" alt="ENSŌ Builders" width="120" height="140" class="w-[104px] h-auto" />
       <p class="mt-8 text-mist max-w-xs">{site.tagline}</p>
     </div>
-    <div class="md:col-span-3 md:col-start-6">
-      <p class="label text-bronze mb-5">Pages</p>
+    <div class="md:col-span-3">
+      <p class="label text-bronze mb-5">Services</p>
       <ul class="space-y-2.5">
-        {nav.map((n) => <li><a href={routes[n.key]} class="link-line">{n.label}</a></li>)}
-        <li><a href={routes.enquiry} class="link-line">Project enquiry</a></li>
+        {services.map((x) => <li><a href={`/${x.slug}`} class="link-line">{x.nav}</a></li>)}
+      </ul>
+    </div>
+    <div class="md:col-span-2">
+      <p class="label text-bronze mb-5">Areas</p>
+      <ul class="space-y-2.5">
+        {areas.map((x) => <li><a href={`/${x.slug}`} class="link-line">{x.name}</a></li>)}
+        <li><a href="/how-we-work" class="link-line">How we work</a></li>
+        <li><a href="/faq" class="link-line">FAQ</a></li>
         <li><a href={routes.partners} class="link-line">For estate agents</a></li>
       </ul>
     </div>
-    <div class="md:col-span-4">
+    <div class="md:col-span-3 md:col-start-10">
       <p class="label text-bronze mb-5">Contact</p>
       <p><a href={`mailto:${site.email}`} class="link-line">{site.email}</a></p>
       {site.phone && <p class="mt-2"><a href={`tel:${site.phone.replace(/\s/g, '')}`} class="link-line">{site.phone}</a></p>}

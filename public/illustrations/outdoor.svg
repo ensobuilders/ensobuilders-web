@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800"><style>.k{fill:none;stroke:#22262A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.t{fill:none;stroke:#22262A;stroke-width:1.2;stroke-linecap:round;opacity:.55}.b{fill:none;stroke:#B1835E;stroke-width:2;stroke-linecap:round}.f{font-family:Helvetica,Arial,sans-serif}</style>
+<rect width="1000" height="800" fill="#E8E2D6"/>
+<rect width="1000" height="300" fill="#EAE6DD"/>
+<path d="M0 300 Q250 270 500 290 T1000 280 V320 H0Z" fill="#C9D5D3"/>
+<!-- stone wall & planting background -->
+<path d="M0 320 H1000 V380 H0Z" fill="#DDD7CA"/>
+<path class="t" d="M0 350H1000 M80 320V350 M200 350V380 M310 320V350 M430 350V380 M560 320V350 M690 350V380 M820 320V350 M930 350V380"/>
+<g fill="#A9AE97"><ellipse cx="120" cy="300" rx="90" ry="50"/><ellipse cx="880" cy="290" rx="110" ry="60"/><ellipse cx="760" cy="310" rx="60" ry="35" fill="#BFC2AE"/></g>
+<!-- cenote pool: organic -->
+<path d="M180 470 C200 410 380 400 520 420 C680 440 820 430 840 500 C860 580 760 640 600 640 C440 645 250 650 190 590 C160 560 165 510 180 470Z" fill="#B9CCCA" class="k"/>
+<path d="M230 500 C260 470 380 465 500 480 C640 495 760 490 780 530 C790 570 700 600 600 600 C460 605 300 610 250 575 C225 555 220 525 230 500Z" fill="#9FBAB8"/>
+<g class="t" style="stroke:#F5F3EE;opacity:.9"><path d="M300 530 q40 -10 80 0 t80 0"/><path d="M500 560 q40 -10 80 0 t80 0"/></g>
+<!-- stones around -->
+<g fill="#D2C9B8" class="k"><path d="M150 480 q20 -40 60 -30 q20 20 -10 45 q-30 10 -50 -15z"/><path d="M820 470 q30 -20 60 0 q10 30 -30 40 q-30 0 -30 -40z"/><path d="M840 600 q30 -10 50 10 q0 30 -40 30 q-20 -10 -10 -40z"/><path d="M160 600 q20 -20 50 -5 q10 25 -25 35 q-30 -5 -25 -30z"/></g>
+<!-- deck & loungers -->
+<path d="M0 680 H1000 V800 H0Z" fill="#DDD7CA"/><path class="t" d="M0 710H1000 M0 750H1000"/>
+<g><rect x="380" y="690" width="160" height="22" rx="4" fill="#FFFFFF" class="k"/><path class="k" d="M380 690 l-40 -40"/><rect x="580" y="690" width="160" height="22" rx="4" fill="#FFFFFF" class="k"/><path class="k" d="M580 690 l-40 -40"/></g>
+<!-- lighting -->
+<g fill="#B1835E"><circle cx="100" cy="680" r="8"/><circle cx="900" cy="680" r="8"/></g>
+<g class="b" style="opacity:.6"><path d="M100 668 l-14 -30 M100 668 l14 -30 M900 668 l-14 -30 M900 668 l14 -30"/></g>
+<!-- olive -->
+<path class="k" d="M950 680 C948 600 955 540 940 470"/><path d="M940 470 c-50 -5 -80 -45 -50 -80 c15 -35 75 -40 95 -15 c40 -5 60 35 35 65 c10 35 -35 50 -80 30z" fill="#A9AE97"/>
+</svg>

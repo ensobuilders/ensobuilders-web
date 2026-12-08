@@ -1,0 +1,13 @@
+---
+import { trust } from '../content/site';
+interface Props { dark?: boolean }
+const { dark = false } = Astro.props;
+---
+<ul class:list={['grid grid-cols-2 lg:grid-cols-4 gap-px', dark ? 'bg-white/10' : 'bg-line']}>
+  {trust.map((t) => (
+    <li class:list={['p-6 md:p-8', dark ? 'bg-charcoal' : 'bg-limestone']}>
+      <p class:list={['label mb-3', dark ? 'text-bronze' : 'text-bronze-deep']}>{t.title}</p>
+      <p class:list={['text-[.95rem] leading-snug', dark ? 'text-mist' : 'text-grey-deep']}>{t.text}</p>
+    </li>
+  ))}
+</ul>

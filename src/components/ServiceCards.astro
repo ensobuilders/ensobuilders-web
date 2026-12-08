@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import { services } from '../content/services';
+import { servicePhoto } from '../content/photos';
+interface Props { exclude?: string }
+const { exclude } = Astro.props;
+const list = services.filter((s) => s.slug !== exclude);
+---
+<ul class:list={['grid gap-px bg-line border border-line sm:grid-cols-2', exclude ? 'lg:grid-cols-3' : 'lg:grid-cols-4']}>
+  {list.map((s) => (
+    <li class="bg-limestone">
+      <a href={`/${s.slug}`} class="group grid grid-cols-[88px_1fr] gap-5 p-6 h-full hover:bg-white transition-colors">
+        {servicePhoto[s.slug]
+          ? <Image src={servicePhoto[s.slug]} alt="" width={176} height={220} class="w-[88px] h-[110px] object-cover" />
+          : <img src={s.image} alt="" width="88" height="110" loading="lazy" class="w-[88px] h-[110px] object-cover bg-sand" />}
+        <span>
+          <span class="block text-xl tracking-tight">{s.nav}</span>
+          <span class="block mt-2 text-sm text-grey-deep leading-snug">{s.short}</span>
+          <span class="mt-3 inline-block label text-bronze-deep arrow">More&nbsp;</span>
+        </span>
+      </a>
+    </li>
+  ))}
+  {!exclude && (
+    <li class="bg-charcoal text-limestone on-dark">
+      <a href="/enquiry" class="flex flex-col justify-between gap-6 p-6 h-full min-h-[158px] hover:bg-black transition-colors">
+        <span class="block text-xl tracking-tight">Something else?</span>
+        <span class="block text-sm text-mist leading-snug">Tell us what you want to change. If we are not the right team, we will say so.</span>
+        <span class="label text-bronze arrow">Get a quote&nbsp;</span>
+      </a>
+    </li>
+  )}
+</ul>

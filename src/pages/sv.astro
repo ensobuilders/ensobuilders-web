@@ -1,0 +1,84 @@
+---
+/**
+ * Swedish landing page. NOINDEX until a native speaker has reviewed the copy
+ * (00_ENSO_BRAND_CORE: no unreviewed translations). Set REVIEWED = true to index it.
+ */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../content/services';
+import { servicePhoto } from '../content/photos';
+import living from '../assets/living-reading.jpg';
+const REVIEWED = false;
+const sv: Record<string, string> = {
+  'home-renovation': 'Totalrenovering',
+  'kitchen-renovation': 'Kök',
+  'bathroom-renovation': 'Badrum',
+  'apartment-renovation': 'Lägenheter och takvåningar',
+  'villa-renovation': 'Villor',
+  'year-round-comfort': 'Komfort året runt: isolering, fönster, värme',
+  'outdoor-living': 'Pool, terrass och trädgård',
+};
+const points = [
+  { t: 'Eget byggteam', d: 'Vårt eget team på plats, inte en kedja av underentreprenörer.' },
+  { t: 'Skriftlig offert', d: 'Omfattning och pris fastställs skriftligt innan du skriver på. Ändringar prissätts skriftligt innan de görs.' },
+  { t: 'Veckorapport', d: 'Bilder, framsteg och kostnadsprognos varje vecka, var du än befinner dig.' },
+  { t: 'En kontaktperson', d: 'En delägare i företaget ansvarar för hela projektet.' },
+];
+---
+<Base
+  lang="sv-SE"
+  title="Renovering på Costa del Sol · Fuengirola till Estepona · ENSŌ Builders"
+  description="Renovering av villor, lägenheter, kök och badrum mellan Fuengirola och Estepona. Eget byggteam, skriftlig offert och veckorapport medan du är hemma."
+  noindex={!REVIEWED}
+  alternates={[{ lang: 'sv', href: '/sv' }, { lang: 'en', href: '/' }, { lang: 'x-default', href: '/' }]}
+>
+  <section class="wrap pt-10 md:pt-16 pb-16 grid gap-10 lg:grid-cols-12 items-center">
+    <div class="lg:col-span-6">
+      <p class="label text-bronze-deep mb-6">Renovering · Fuengirola till Estepona</p>
+      <h1 class="text-[2.6rem] leading-[1.04] md:text-6xl">Renovering på Costa del Sol, gjord ordentligt.</h1>
+      <p class="mt-7 text-lg md:text-xl text-grey-deep max-w-xl">Villor, lägenheter, kök och badrum. Eget byggteam på plats, skriftlig offert innan du skriver på och en veckorapport medan du är hemma.</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="/enquiry" class="btn btn-primary arrow">Begär offert</a>
+      </div>
+      <p class="mt-5 text-sm text-grey-deep">Första besöket är kostnadsfritt. Formuläret är på engelska, men du får gärna skriva på svenska.</p>
+    </div>
+    <figure class="lg:col-span-6">
+      <Image src={living} alt="Visualisering av ett renoverat vardagsrum med stenvägg, ekbjälkar och utsikt mot havet" widths={[640, 960]} sizes="(min-width:1024px) 45vw, 100vw" loading="eager" fetchpriority="high" class="w-full object-cover aspect-[4/5]" />
+      <figcaption class="mt-2 label !text-[.6rem] text-grey-deep">Visualisering</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap pb-20">
+    <ul class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-line">
+      {points.map((p) => <li class="bg-limestone p-6 md:p-8"><p class="label text-bronze-deep mb-3">{p.t}</p><p class="text-grey-deep text-[.95rem] leading-snug">{p.d}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="bg-sand"><div class="wrap py-20 md:py-28 grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <p class="label text-bronze-deep mb-6">Renovera medan du är borta</p>
+      <h2 class="text-3xl md:text-5xl">Res hem på våren. Kom tillbaka till ett färdigt hem.</h2>
+      <p class="mt-7 text-lg text-grey-deep">Vi planerar arbetet efter när du är borta. Du följer allt via en skriftlig veckorapport och godkänner beslut via e-post eller videosamtal. Nycklarna lämnas tillbaka när huset är klart, testat och städat.</p>
+    </div>
+    <div class="lg:col-span-6 lg:col-start-7">
+      <p class="label text-bronze-deep mb-6">Varmt även i januari</p>
+      <p class="text-lg text-grey-deep">Många hus vid kusten är byggda för sommaren: lite isolering, enkelglas och ingen riktig uppvärmning. Vi renoverar dem för vintermånaderna med isolering, energiglas, värmepump och golvvärme.</p>
+    </div>
+  </div></section>
+
+  <section class="wrap py-20 md:py-28">
+    <h2 class="text-3xl md:text-5xl">Vad vi renoverar</h2>
+    <p class="mt-4 text-grey-deep">Sidorna nedan är på engelska.</p>
+    <ul class="mt-10 grid gap-px bg-line border border-line sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((s) => (
+        <li class="bg-limestone"><a href={`/${s.slug}`} class="grid grid-cols-[88px_1fr] gap-5 p-6 hover:bg-white transition-colors">
+          {servicePhoto[s.slug] ? <Image src={servicePhoto[s.slug]} alt="" width={176} height={220} class="w-[88px] h-[110px] object-cover" /> : <img src={s.image} alt="" width="88" height="110" loading="lazy" class="w-[88px] h-[110px] object-cover bg-sand" />}
+          <span class="text-xl tracking-tight self-center">{sv[s.slug]}</span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+
+  <CtaBand h2="Berätta om ditt hem." text="Första besöket är kostnadsfritt och utan förpliktelser." button="Begär offert" />
+</Base>

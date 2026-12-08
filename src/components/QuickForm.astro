@@ -1,0 +1,48 @@
+---
+/** Short lead form: 4 fields + consent. Posts to the same endpoint as the full enquiry. */
+import { services } from '../content/services';
+import { site } from '../content/site';
+interface Props { preset?: string; location?: string; heading?: string }
+const { preset = '', location = '', heading = 'Get a quote' } = Astro.props;
+const base = 'w-full bg-white border border-line px-4 py-3.5 text-charcoal placeholder:text-grey focus:border-charcoal focus:outline-none';
+---
+<form method="post" action="/api/enquiry" class="enquiry-form bg-white border border-line p-6 md:p-8 space-y-4">
+  <p class="text-2xl font-light tracking-tight">{heading}</p>
+  <p class="text-sm text-grey-deep -mt-2">Free first visit. A partner of the firm replies.</p>
+  <input type="hidden" name="form" value="quick" />
+  {location && <input type="hidden" name="location" value={location} />}
+  <div class="hidden" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <label class="block"><span class="sr-only">Project</span>
+    <select name="scope" required class={base}>
+      <option value="" disabled selected={!preset}>What do you want to renovate?</option>
+      {services.map((s) => <option value={s.nav} selected={preset === s.slug}>{s.nav}</option>)}
+      <option value="Other">Something else</option>
+    </select>
+  </label>
+  <label class="block"><span class="sr-only">Name</span><input name="name" required autocomplete="name" placeholder="Your name" class={base} /></label>
+  <label class="block"><span class="sr-only">Email</span><input name="email" type="email" required autocomplete="email" placeholder="Email" class={base} /></label>
+  <label class="block"><span class="sr-only">Phone or WhatsApp</span><input name="phone" type="tel" autocomplete="tel" placeholder="Phone or WhatsApp (optional)" class={base} /></label>
+  <label class="flex gap-3 items-start text-xs text-grey-deep">
+    <input type="checkbox" name="consent" value="yes" required class="mt-0.5 accent-charcoal w-4 h-4 shrink-0" />
+    <span>I agree to ENSŌ Builders using these details to reply, as described in the <a href="/privacy-policy" class="underline">privacy policy</a>.</span>
+  </label>
+  <button type="submit" class="btn btn-primary arrow w-full justify-center" data-label="Send" data-sending="Sending…">Send</button>
+  <p class="form-error hidden text-sm" role="alert">Could not send. Please write to <a href={`mailto:${site.email}`} class="underline">{site.email}</a>.</p>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.enquiry-form').forEach((form) => {
+    if (form.dataset.bound) return; form.dataset.bound = '1';
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const err = form.querySelector<HTMLElement>('.form-error')!;
+      btn.disabled = true; btn.textContent = btn.dataset.sending ?? '…'; err.classList.add('hidden');
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error();
+        window.location.assign(data.redirect || '/enquiry/thank-you');
+      } catch { err.classList.remove('hidden'); btn.disabled = false; btn.textContent = btn.dataset.label ?? 'Send'; }
+    });
+  });
+</script>

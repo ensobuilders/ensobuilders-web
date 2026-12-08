@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><style>.k{fill:none;stroke:#22262A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.t{fill:none;stroke:#22262A;stroke-width:1.2;stroke-linecap:round;opacity:.55}.b{fill:none;stroke:#B1835E;stroke-width:2;stroke-linecap:round}</style>
+<rect width="800" height="1000" fill="#F5F3EE"/>
+<rect y="760" width="800" height="240" fill="#E3DED2"/>
+<path class="t" d="M0 800 H800 M0 860 H800 M0 930 H800 M140 760 L60 1000 M400 760 V1000 M660 760 L740 1000"/>
+<!-- window -->
+<rect x="440" y="180" width="280" height="300" fill="#DDE2DE" class="k"/>
+<path d="M440 400 Q520 370 600 390 T720 380 V480 H440Z" fill="#C9D5D3"/>
+<path class="k" d="M580 180V480"/>
+<!-- wall cabinets -->
+<rect x="80" y="200" width="300" height="160" fill="#EAE6DD" class="k"/>
+<path class="t" d="M180 200V360M280 200V360"/>
+<path class="b" d="M170 340H190M270 340H290M370 340H360"/>
+<!-- counter back -->
+<rect x="80" y="520" width="640" height="18" fill="#22262A"/>
+<rect x="80" y="538" width="640" height="200" fill="#EAE6DD" class="k"/>
+<path class="t" d="M240 538V738M400 538V738M560 538V738"/>
+<path class="b" d="M120 560H200M280 560H360M440 560H520M600 560H680"/>
+<rect x="120" y="470" width="90" height="50" rx="4" fill="#DDD7CA" class="k"/>
+<path class="k" d="M600 520 V470 Q600 440 630 440"/>
+<!-- island -->
+<rect x="150" y="640" width="500" height="22" fill="#B1835E"/>
+<rect x="170" y="662" width="460" height="150" fill="#22262A"/>
+<path d="M190 690H610" stroke="#3A4046" stroke-width="2"/>
+<!-- stools -->
+<g class="k"><path d="M230 812 V880 M270 812 V880 M215 812H285"/><path d="M380 812 V880 M420 812 V880 M365 812H435"/><path d="M530 812 V880 M570 812 V880 M515 812H585"/></g>
+<!-- pendants -->
+<g><path class="k" d="M260 0V400M400 0V400M540 0V400"/><path d="M230 432 Q260 392 290 432Z M370 432 Q400 392 430 432Z M510 432 Q540 392 570 432Z" fill="#B1835E"/></g>
+<!-- plant -->
+<path d="M110 470 c-10 -30 0 -60 20 -70 M130 470 c5 -35 25 -55 45 -55" class="k" style="stroke:#7A8A6A"/>
+</svg>

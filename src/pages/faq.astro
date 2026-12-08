@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faq } from '../content/faq';
+const all = faq.flatMap((g) => g.items);
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: all.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) };
+---
+<Base title="Renovation FAQ · Costs, Licences, Working from Abroad · ENSŌ Builders" description="Answers for homeowners planning a renovation on the Costa del Sol: costs, fixed quotes, licences, community rules, working while you are abroad and aftercare.">
+  <Breadcrumbs items={[{ name: 'FAQ', href: '/faq' }]} />
+  <section class="wrap pt-8 md:pt-12 pb-14">
+    <h1 class="text-[2.5rem] md:text-6xl leading-[1.05] max-w-4xl">Questions owners ask before they call.</h1>
+  </section>
+  {faq.map((g) => (
+    <section class="wrap pb-16 grid gap-10 lg:grid-cols-12">
+      <h2 class="lg:col-span-4 text-3xl">{g.group}</h2>
+      <div class="lg:col-span-8"><FaqList items={g.items} schema={false} /></div>
+    </section>
+  ))}
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <CtaBand h2="Still have a question?" text="Ask us directly. A partner of the firm replies." button="Get a quote" />
+</Base>

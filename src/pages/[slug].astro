@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CardGrid from '../components/CardGrid.astro';
+import TrustBar from '../components/TrustBar.astro';
+import QuickForm from '../components/QuickForm.astro';
+import FaqList from '../components/FaqList.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services, serviceBySlug, type Service } from '../content/services';
+import { areas, areaBySlug, type Area } from '../content/areas';
+import { site } from '../content/site';
+import { servicePhoto, areaPhotos } from '../content/photos';
+
+export function getStaticPaths() {
+  return [
+    ...services.map((s) => ({ params: { slug: s.slug }, props: { kind: 'service' as const } })),
+    ...areas.map((a) => ({ params: { slug: a.slug }, props: { kind: 'area' as const } })),
+  ];
+}
+const { slug } = Astro.params as { slug: string };
+const { kind } = Astro.props;
+const s: Service | undefined = kind === 'service' ? serviceBySlug[slug] : undefined;
+const a: Area | undefined = kind === 'area' ? areaBySlug[slug] : undefined;
+const photo = s ? servicePhoto[s.slug] : undefined;
+const areaPhoto = areaPhotos[areas.findIndex((x) => x.slug === slug) % areaPhotos.length];
+const biz = { '@id': new URL('/#business', Astro.site).href };
+const ld = s
+  ? [{ '@type': 'Service', name: s.nav, serviceType: s.nav, description: s.description, provider: biz, areaServed: site.areas.map((x) => ({ '@type': 'Place', name: `${x}, Costa del Sol` })) }]
+  : [{ '@type': 'Service', name: `Renovation in ${a!.name}`, serviceType: 'Home renovation', provider: biz, areaServed: { '@type': 'Place', name: `${a!.name}, Málaga, Spain`, geo: { '@type': 'GeoCoordinates', latitude: a!.geo.lat, longitude: a!.geo.lng } } }];
+---
+{s && (
+<Base title={s.title} description={s.description} jsonLd={ld}>
+  <Breadcrumbs items={[{ name: 'Services', href: '/services' }, { name: s.nav, href: `/${s.slug}` }]} />
+  <section class="wrap pt-8 md:pt-12 pb-16 md:pb-20 grid gap-12 lg:grid-cols-12 items-start">
+    <div class="lg:col-span-7">
+      <h1 class="text-[2.5rem] leading-[1.05] md:text-6xl">{s.h1}</h1>
+      <p class="mt-7 text-lg md:text-xl text-grey-deep max-w-2xl">{s.lead}</p>
+      <figure class="mt-10">
+        {photo
+          ? <Image src={photo} alt={s.imageAlt} widths={[640, 960, 1280]} sizes="(min-width:1024px) 55vw, 100vw" loading="eager" fetchpriority="high" class="w-full object-cover aspect-[4/3]" />
+          : <img src={s.image} alt={s.imageAlt} width="800" height="1000" loading="eager" class="w-full object-cover aspect-[16/10] bg-sand" />}
+        <figcaption class="mt-2 label !text-[.6rem] text-grey-deep">{photo ? 'Visualisation' : 'Illustration'}</figcaption>
+      </figure>
+    </div>
+    <aside class="lg:col-span-4 lg:col-start-9 lg:sticky lg:top-28"><QuickForm preset={s.slug} heading={`Get a quote for ${s.nav.toLowerCase()}`} /></aside>
+  </section>
+  <section class="wrap pb-20"><TrustBar /></section>
+  <section class="wrap pb-20 grid gap-10 md:grid-cols-12">
+    <div class="md:col-span-7 space-y-5 text-lg text-grey-deep">{s.intro.map((p) => <p>{p}</p>)}</div>
+  </section>
+  <section class="bg-sand"><div class="wrap py-20 md:py-28">
+    <SectionHead label="What is included" h2={`${s.nav}: what we take care of.`} />
+    <CardGrid items={s.includes} cols={3} numbered />
+  </div></section>
+  <section class="wrap py-20 md:py-28">
+    <SectionHead label="On the Costa del Sol" h2="What to know before you start." />
+    <CardGrid items={s.coast} cols={3} />
+  </section>
+  <section class="wrap pb-20 md:pb-28 grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-4"><SectionHead label="FAQ" h2="Common questions." /></div>
+    <div class="lg:col-span-8"><FaqList items={s.faq} /></div>
+  </section>
+  <section class="wrap pb-20 md:pb-28">
+    <p class="label text-bronze-deep mb-6">Where we work</p>
+    <p class="text-lg text-grey-deep">{s.nav} in {areas.map((x, i) => <><a href={`/${x.slug}`} class="underline underline-offset-4 decoration-line hover:decoration-bronze">{x.name}</a>{i < areas.length - 2 ? ', ' : i === areas.length - 2 ? ' and ' : '.'}</>)}</p>
+  </section>
+  <section class="wrap pb-24"><SectionHead label="Other services" h2="Renovating more than one thing?" /><div class="mt-10"><ServiceCards exclude={s.slug} /></div></section>
+  <CtaBand h2="Tell us about your home." text="The first visit is free and without commitment." button="Get a quote" />
+</Base>
+)}
+{a && (
+<Base title={a.title} description={a.description} jsonLd={ld}>
+  <Breadcrumbs items={[{ name: 'Areas', href: '/areas' }, { name: a.name, href: `/${a.slug}` }]} />
+  <section class="wrap pt-8 md:pt-12 pb-16 md:pb-20 grid gap-12 lg:grid-cols-12 items-start">
+    <div class="lg:col-span-7">
+      <h1 class="text-[2.5rem] leading-[1.05] md:text-6xl">{a.h1}</h1>
+      <p class="mt-7 text-lg md:text-xl text-grey-deep max-w-2xl">{a.lead}</p>
+      <figure class="mt-10">
+        <Image src={areaPhoto} alt="Visualisation of a renovated home on the Costa del Sol" widths={[640, 960, 1280]} sizes="(min-width:1024px) 55vw, 100vw" loading="eager" fetchpriority="high" class="w-full object-cover aspect-[16/10]" />
+        <figcaption class="mt-2 label !text-[.6rem] text-grey-deep">Visualisation</figcaption>
+      </figure>
+      <div class="mt-12 space-y-5 text-lg text-grey-deep">{a.body.map((p) => <p>{p}</p>)}</div>
+    </div>
+    <aside class="lg:col-span-4 lg:col-start-9 lg:sticky lg:top-28"><QuickForm location={a.name} heading={`Get a quote in ${a.name}`} /></aside>
+  </section>
+  <section class="wrap pb-20"><TrustBar /></section>
+  <section class="bg-sand"><div class="wrap py-20 md:py-24 grid gap-12 md:grid-cols-2">
+    <div><p class="label text-bronze-deep mb-6">Where in {a.name}</p><ul class="flex flex-wrap gap-2">{a.places.map((p) => <li class="border border-line bg-limestone px-4 py-2">{p}</li>)}</ul></div>
+    <div><p class="label text-bronze-deep mb-6">Typical projects</p><ul class="space-y-3 text-lg">{a.homes.map((h) => <li class="border-t border-line pt-3">{h}</li>)}</ul></div>
+  </div></section>
+  <section class="wrap py-24"><SectionHead label="Services" h2={`What we renovate in ${a.name}.`} /><div class="mt-10"><ServiceCards /></div></section>
+  <CtaBand h2={`Renovating in ${a.name}?`} text="Tell us about your home. The first visit is free and without commitment." button="Get a quote" />
+</Base>
+)}

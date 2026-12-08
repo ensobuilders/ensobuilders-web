@@ -2,28 +2,29 @@
 import { nav } from '../content/site';
 import { routes } from '../i18n/routes';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 ---
 <header class="sticky top-0 z-40 bg-limestone/92 backdrop-blur-md border-b border-line/70">
-  <div class="wrap flex items-center justify-between h-[76px] md:h-[88px]">
+  <div class="wrap flex items-center justify-between h-[72px] md:h-[84px]">
     <a href="/" class="shrink-0" aria-label="ENSŌ Builders — home">
       <img src="/brand/enso-wordmark.svg" alt="ENSŌ Builders" width="110" height="48" class="h-9 md:h-10 w-auto" />
     </a>
-    <nav aria-label="Main" class="hidden lg:flex items-center gap-10">
+    <nav aria-label="Main" class="hidden lg:flex items-center gap-9">
       {nav.map((n) => (
-        <a href={routes[n.key]} class="label link-line py-1 text-charcoal" aria-current={path === routes[n.key] ? 'page' : undefined}>{n.label}</a>
+        <a href={n.href} class="label link-line py-1 text-charcoal" aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
       ))}
-      <a href={routes.enquiry} class="btn btn-primary !py-3 !px-5">Enquire</a>
+      <a href={routes.enquiry} class="btn btn-primary !py-3 !px-5">Get a quote</a>
     </nav>
     <details class="lg:hidden group" id="menu">
       <summary class="list-none cursor-pointer label py-2 select-none [&::-webkit-details-marker]:hidden">
         <span class="group-open:hidden">Menu</span><span class="hidden group-open:inline">Close</span>
       </summary>
-      <div class="fixed inset-x-0 top-[76px] bottom-0 bg-limestone border-t border-line">
-        <nav aria-label="Mobile" class="wrap flex flex-col pt-8 gap-1">
+      <div class="fixed inset-x-0 top-[72px] bottom-0 bg-limestone border-t border-line overflow-y-auto">
+        <nav aria-label="Mobile" class="wrap flex flex-col pt-6 pb-24 gap-1">
           {nav.map((n) => (
-            <a href={routes[n.key]} class="text-3xl font-light tracking-tight py-3 border-b border-line">{n.label}</a>
+            <a href={n.href} class="text-3xl font-light tracking-tight py-3 border-b border-line">{n.label}</a>
           ))}
-          <a href={routes.enquiry} class="btn btn-primary mt-8 self-start">Start a project enquiry</a>
+          <a href={routes.enquiry} class="btn btn-primary mt-8 self-start">Get a quote</a>
         </nav>
       </div>
     </details>

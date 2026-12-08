@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { areas } from '../content/areas';
+---
+<Base title="Areas We Cover · Renovation from Fuengirola to Estepona · ENSŌ Builders" description="ENSŌ Builders renovates homes across the Costa del Sol: Fuengirola and Torreblanca, Mijas Costa, Marbella, Benahavís and Estepona.">
+  <Breadcrumbs items={[{ name: 'Areas', href: '/areas' }]} />
+  <section class="wrap pt-8 md:pt-12 pb-14">
+    <h1 class="text-[2.5rem] md:text-6xl leading-[1.05] max-w-4xl">From Torreblanca to Estepona.</h1>
+    <p class="mt-7 text-lg md:text-xl text-grey-deep max-w-2xl">We renovate homes along the western Costa del Sol, with our own team and the same method everywhere.</p>
+  </section>
+  <section class="wrap pb-24">
+    <ul class="border-t border-line">
+      {areas.map((a) => (
+        <li class="border-b border-line"><a href={`/${a.slug}`} class="group grid gap-3 md:grid-cols-12 py-8 items-baseline">
+          <span class="md:col-span-4 text-3xl md:text-4xl font-light tracking-tight">{a.name}</span>
+          <span class="md:col-span-6 text-grey-deep">{a.places.join(' · ')}</span>
+          <span class="md:col-span-2 md:justify-self-end label text-bronze-deep arrow">Renovation in {a.name}&nbsp;</span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+  <CtaBand h2="Your area not listed?" text="If it is between Fuengirola and Estepona, we probably cover it. Ask us." button="Get a quote" />
+</Base>

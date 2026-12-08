@@ -1,0 +1,9 @@
+---
+import { routes } from '../i18n/routes';
+import { site } from '../content/site';
+const wa = site.phone ? `https://wa.me/${site.phone.replace(/[^\d]/g, '')}` : '';
+---
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-limestone/95 backdrop-blur border-t border-line px-4 py-3 flex gap-3" style="padding-bottom:max(.75rem,env(safe-area-inset-bottom))">
+  <a href={routes.enquiry} class="btn btn-primary flex-1 justify-center !py-3.5">Get a quote</a>
+  {wa && <a href={wa} class="btn btn-ghost justify-center !py-3.5" rel="noopener">WhatsApp</a>}
+</div>

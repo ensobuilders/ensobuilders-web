@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><style>.k{fill:none;stroke:#22262A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.t{fill:none;stroke:#22262A;stroke-width:1.2;stroke-linecap:round;opacity:.55}.b{fill:none;stroke:#B1835E;stroke-width:2;stroke-linecap:round}</style>
+<rect width="800" height="1000" fill="#F5F3EE"/>
+<rect x="0" y="0" width="800" height="780" fill="#ECE8DF"/>
+<path class="t" d="M0 260H800 M0 520H800 M200 0V780 M400 0V780 M600 0V780" style="opacity:.25"/>
+<rect y="780" width="800" height="220" fill="#DDD7CA"/>
+<path class="t" d="M0 840H800 M0 920H800"/>
+<!-- shower -->
+<rect x="470" y="140" width="290" height="640" fill="#E2E3DD" class="k"/>
+<path class="k" d="M470 140V780"/>
+<path d="M500 760 L560 200 M620 760 L680 260" stroke="#FFFFFF" stroke-width="8" opacity=".6"/>
+<rect x="640" y="192" width="80" height="10" rx="3" fill="#22262A"/>
+<path class="t" d="M650 215 L644 330 M666 215 L662 345 M682 215 V350 M698 215 L702 345 M714 215 L720 330"/>
+<path class="k" d="M680 192 V150 H760"/>
+<!-- vanity -->
+<rect x="60" y="520" width="340" height="20" fill="#B1835E"/>
+<rect x="80" y="540" width="300" height="120" fill="#22262A"/>
+<path d="M230 545V655" stroke="#3A4046" stroke-width="2"/>
+<rect x="140" y="490" width="120" height="30" rx="14" fill="#FFFFFF" class="k"/>
+<path class="k" d="M200 490 V460 H225"/>
+<!-- mirror -->
+<rect x="95" y="180" width="210" height="270" rx="105" fill="#E2E3DD" class="k"/>
+<path d="M140 400 L230 230" stroke="#FFFFFF" stroke-width="8" opacity=".6"/>
+<!-- bath -->
+<path d="M70 840 Q70 740 140 740 H400 Q440 740 440 790 L430 860 Q425 880 400 880 H110 Q72 880 70 840Z" fill="#FFFFFF" class="k"/>
+<!-- plant & towel -->
+<path d="M410 520 c-5 -40 10 -70 40 -80 M425 520 c10 -30 35 -40 50 -35" class="k" style="stroke:#7A8A6A"/>
+<path class="k" d="M430 330 h20"/><rect x="420" y="332" width="40" height="110" fill="#D9BFA8"/>
+</svg>

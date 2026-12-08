@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><style>.k{fill:none;stroke:#22262A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.t{fill:none;stroke:#22262A;stroke-width:1.2;stroke-linecap:round;opacity:.55}.b{fill:none;stroke:#B1835E;stroke-width:2;stroke-linecap:round}.f{font-family:Helvetica,Arial,sans-serif}</style>
+<rect width="800" height="1000" fill="#F5F3EE"/>
+<!-- outside -->
+<rect width="300" height="1000" fill="#E6E8E5"/>
+<g class="t" style="opacity:.35"><path d="M60 120l10 20M120 80l10 20M200 150l10 20M90 260l10 20M230 300l10 20M50 400l10 20M160 440l10 20"/></g>
+<text x="40" y="70" class="f" font-size="16" letter-spacing="4" fill="#5F5A54">OUTSIDE · 8°C</text>
+<!-- wall build-up -->
+<rect x="300" y="0" width="40" height="860" fill="#DDD7CA"/>
+<rect x="340" y="0" width="70" height="860" fill="#E8D7C6"/>
+<path class="b" d="M345 20 q15 15 0 30 q-15 15 0 30 q15 15 0 30 q-15 15 0 30 q15 15 0 30 q-15 15 0 30 q15 15 0 30 q-15 15 0 30 q15 15 0 30 q-15 15 0 30 q15 15 0 30 q-15 15 0 30 q15 15 0 30 q-15 15 0 30 q15 15 0 30 q-15 15 0 30 q15 15 0 30 q-15 15 0 30 q15 15 0 30 q-15 15 0 30 q15 15 0 30 q-15 15 0 30 q15 15 0 30 q-15 15 0 30 q15 15 0 30 q-15 15 0 30" transform="translate(30,0)" style="stroke-width:1.5"/>
+<rect x="410" y="0" width="80" height="860" fill="#ECE8DF" class="k"/>
+<rect x="490" y="0" width="14" height="860" fill="#FFFFFF" class="k"/>
+<!-- window in wall -->
+<rect x="300" y="250" width="204" height="260" fill="#DCE2DF" class="k"/>
+<path class="k" d="M300 380 H504"/><path class="t" d="M380 250V510 M392 250V510 M404 250V510"/>
+<!-- floor with UFH -->
+<rect x="504" y="860" width="296" height="140" fill="#E3DED2"/>
+<rect x="300" y="860" width="500" height="30" fill="#DDD7CA" class="k"/>
+<g fill="#B1835E"><circle cx="540" cy="910" r="7"/><circle cx="590" cy="910" r="7"/><circle cx="640" cy="910" r="7"/><circle cx="690" cy="910" r="7"/><circle cx="740" cy="910" r="7"/></g>
+<rect x="300" y="925" width="500" height="20" fill="#E8D7C6"/>
+<!-- warmth -->
+<g class="b" style="opacity:.8"><path d="M560 840 q-12 -40 0 -80 q12 -40 0 -80"/><path d="M640 840 q-12 -40 0 -80 q12 -40 0 -80"/><path d="M720 840 q-12 -40 0 -80 q12 -40 0 -80"/></g>
+<text x="560" y="70" class="f" font-size="16" letter-spacing="4" fill="#5F5A54">INSIDE · 21°C</text>
+<!-- heat pump outside -->
+<rect x="60" y="760" width="180" height="100" rx="6" fill="#FFFFFF" class="k"/>
+<circle cx="120" cy="810" r="32" class="k"/><path class="t" d="M120 778V842 M88 810H152"/>
+<path class="k" d="M240 800 H300"/>
+<rect y="860" width="300" height="140" fill="#DDD7CA"/>
+<!-- labels -->
+<g class="f" font-size="15" fill="#22262A">
+<text x="560" y="300">1  Insulation</text><text x="560" y="340">2  Thermal glazing</text><text x="560" y="380">3  Heat pump</text><text x="560" y="420">4  Underfloor heating</text></g>
+<path class="b" d="M540 292 H410 M540 332 H504 M540 372 H240 M540 412 H700 V880" style="stroke-width:1;stroke-dasharray:3 4"/>
+</svg>

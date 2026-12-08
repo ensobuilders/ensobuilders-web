@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Frame from '../components/Frame.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { method as t } from '../content/site';
 const howto = {
   '@type': 'HowTo',
@@ -11,7 +12,8 @@ const howto = {
 };
 ---
 <Base title={t.title} description={t.description} jsonLd={[howto]}>
-  <section class="wrap pt-16 md:pt-24 pb-16">
+  <Breadcrumbs items={[{ name: 'How we work', href: '/how-we-work' }]} />
+  <section class="wrap pt-8 md:pt-12 pb-16">
     <p class="label text-bronze-deep mb-8">{t.label}</p>
     <h1 class="text-[2.9rem] md:text-7xl lg:text-[5.4rem] leading-[1.02] max-w-4xl">{t.h1}</h1>
     <p class="mt-8 text-lg md:text-xl text-grey-deep max-w-2xl">{t.lead}</p>
@@ -35,12 +37,10 @@ const howto = {
     <p class="md:col-span-5 md:col-start-8 text-lg text-grey-deep md:pt-14 reveal">{t.change.text}</p>
   </div></section>
   <section class="wrap py-24 md:py-32 grid gap-12 md:grid-cols-12 items-center">
-    <Frame class="md:col-span-4 reveal" ratio="4/5" caption="Portrait to come" />
-    <div class="md:col-span-6 md:col-start-6 reveal">
-      <p class="label text-bronze-deep mb-6">{t.founder.label}</p>
-      <h2 class="text-4xl">{t.founder.name}</h2>
-      <p class="mt-2 label text-grey-deep">{t.founder.role}</p>
-      <p class="mt-8 text-lg text-grey-deep">{t.founder.bio}</p>
+    <Frame class="md:col-span-5 reveal" ratio="4/5" caption="Photograph of our team to come" />
+    <div class="md:col-span-6 md:col-start-7 reveal">
+      <SectionHead label={t.team.label} h2={t.team.h2} />
+      <p class="mt-8 text-lg text-grey-deep">{t.team.text}</p>
     </div>
   </section>
   <CtaBand {...t.cta} />

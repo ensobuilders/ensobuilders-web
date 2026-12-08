@@ -2,16 +2,19 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import MobileCta from '../components/MobileCta.astro';
 import { site } from '../content/site';
 
 interface Props {
+  lang?: string;
+  alternates?: { lang: string; href: string }[];
   title: string;
   description: string;
   noindex?: boolean;
   ogImage?: string;
   jsonLd?: Record<string, unknown>[];
 }
-const { title, description, noindex = false, ogImage = '/og-default.jpg', jsonLd = [] } = Astro.props;
+const { title, description, noindex = false, ogImage = '/og-default.jpg', jsonLd = [], lang = 'en-GB', alternates = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
 const og = new URL(ogImage, Astro.site);
 
@@ -34,13 +37,14 @@ const business = {
 const graph = [business, ...jsonLd];
 ---
 <!doctype html>
-<html lang="en-GB" class="no-js">
+<html lang={lang} class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.href} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={new URL(a.href, Astro.site).href} />)}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#F5F3EE" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -58,11 +62,12 @@ const graph = [business, ...jsonLd];
     <script is:inline>document.documentElement.classList.replace('no-js','js')</script>
     <script type="application/ld+json" set:html={JSON.stringify(graph.length === 1 ? graph[0] : { '@context': 'https://schema.org', '@graph': graph })} />
   </head>
-  <body class="min-h-screen flex flex-col">
+  <body class="min-h-screen flex flex-col pb-[76px] lg:pb-0">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-charcoal text-limestone px-4 py-2 label">Skip to content</a>
     <Header />
     <main id="main" class="flex-1"><slot /></main>
     <Footer />
+    <MobileCta />
     <script>
       const els = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {

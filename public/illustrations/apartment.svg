@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><style>.k{fill:none;stroke:#22262A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.t{fill:none;stroke:#22262A;stroke-width:1.2;stroke-linecap:round;opacity:.55}.b{fill:none;stroke:#B1835E;stroke-width:2;stroke-linecap:round}.f{font-family:Helvetica,Arial,sans-serif}</style>
+<rect width="800" height="1000" fill="#F5F3EE"/>
+<!-- sliding doors to terrace & sea -->
+<rect x="80" y="160" width="640" height="560" fill="#DCE2DF" class="k"/>
+<path d="M80 470 Q260 450 400 462 T720 455 V720 H80Z" fill="#C3D1CF"/>
+<path d="M80 470 Q260 450 400 462 T720 455" class="t"/>
+<path d="M80 600 H720 V720 H80Z" fill="#E8E2D6"/>
+<path class="k" d="M80 600H720 M293 160V720 M507 160V720"/>
+<path class="k" d="M80 640 H720" style="stroke-width:3"/>
+<path d="M140 690 L260 200 M360 690 L470 200" stroke="#FFFFFF" stroke-width="8" opacity=".5"/>
+<!-- plant on terrace -->
+<path d="M620 600 c-10 -50 5 -90 30 -100 M640 600 c10 -45 35 -65 55 -60" class="k" style="stroke:#7A8A6A"/>
+<rect x="610" y="580" width="60" height="20" fill="#B1835E"/>
+<!-- floor -->
+<rect y="720" width="800" height="280" fill="#E3DED2"/>
+<path class="t" d="M0 760H800 M0 820H800 M0 900H800"/>
+<!-- sofa -->
+<rect x="140" y="760" width="420" height="70" rx="10" fill="#EAE6DD" class="k"/>
+<rect x="120" y="820" width="460" height="70" rx="12" fill="#EAE6DD" class="k"/>
+<path class="t" d="M350 830V885"/>
+<rect x="420" y="770" width="80" height="50" rx="8" fill="#D9BFA8"/>
+<!-- coffee table & lamp -->
+<rect x="250" y="920" width="240" height="14" fill="#22262A"/>
+<path class="k" d="M270 934V980 M470 934V980"/>
+<path class="k" d="M650 900 V700"/><path d="M610 700 Q650 640 690 700Z" fill="#B1835E"/>
+<path class="k" d="M630 900H670"/>
+</svg>

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import TrustBar from '../components/TrustBar.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Base title="Renovation Services on the Costa del Sol · ENSŌ Builders" description="Full home, villa and apartment renovation, kitchens, bathrooms, year-round comfort upgrades, pools and terraces from Fuengirola to Estepona.">
+  <Breadcrumbs items={[{ name: 'Services', href: '/services' }]} />
+  <section class="wrap pt-8 md:pt-12 pb-14">
+    <h1 class="text-[2.5rem] md:text-6xl leading-[1.05] max-w-4xl">Renovation services, from one bathroom to the whole house.</h1>
+    <p class="mt-7 text-lg md:text-xl text-grey-deep max-w-2xl">Every service follows the same method: a free first visit, drawings, a written quote, our own team on site and a weekly report.</p>
+  </section>
+  <section class="wrap pb-16"><ServiceCards /></section>
+  <section class="wrap pb-24"><TrustBar /></section>
+  <CtaBand h2="Not sure where to start?" text="Tell us what you want to change. We will tell you what it involves." button="Get a quote" />
+</Base>

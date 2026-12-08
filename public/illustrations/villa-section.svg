@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800"><style>.k{fill:none;stroke:#22262A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.t{fill:none;stroke:#22262A;stroke-width:1.2;stroke-linecap:round;opacity:.55}.b{fill:none;stroke:#B1835E;stroke-width:2;stroke-linecap:round}.f{font-family:Helvetica,Arial,sans-serif}</style>
+<rect width="1000" height="800" fill="#EAE6DD"/>
+<path d="M0 640 H1000 V800 H0Z" fill="#DDD7CA"/><path class="t" d="M0 680H1000 M0 730H1000"/>
+<!-- section: two storeys -->
+<rect x="140" y="200" width="620" height="440" fill="#F5F3EE" class="k" style="stroke-width:3"/>
+<rect x="120" y="190" width="660" height="14" fill="#22262A"/>
+<rect x="140" y="410" width="620" height="12" fill="#22262A"/>
+<path class="k" d="M380 204V410 M560 422V640 M600 204V410"/>
+<!-- rooms -->
+<g class="t"><rect x="180" y="330" width="150" height="70"/><path d="M180 330 q75 -40 150 0"/></g>
+<rect x="410" y="250" width="160" height="120" fill="#DCE2DF" class="k"/>
+<rect x="630" y="300" width="100" height="100" fill="#ECE8DF" class="k"/><circle cx="680" cy="330" r="12" fill="#22262A"/>
+<rect x="190" y="560" width="300" height="20" fill="#B1835E"/><rect x="200" y="580" width="280" height="60" fill="#22262A"/>
+<rect x="600" y="470" width="130" height="150" fill="#DCE2DF" class="k"/>
+<!-- stair -->
+<path class="k" d="M500 640 l0 -24 h20 v-24 h20 v-24 h20 v-24 h20 v-24 h20 v-24 h20 v-24 h20 v-24 h20 v-30"/>
+<!-- bronze markers: detail callouts -->
+<g><circle cx="140" cy="416" r="16" fill="#B1835E"/><circle cx="760" cy="200" r="16" fill="#B1835E"/><circle cx="600" cy="640" r="16" fill="#B1835E"/>
+<text x="140" y="421" text-anchor="middle" class="f" font-size="14" fill="#fff" font-weight="700">1</text>
+<text x="760" y="205" text-anchor="middle" class="f" font-size="14" fill="#fff" font-weight="700">2</text>
+<text x="600" y="645" text-anchor="middle" class="f" font-size="14" fill="#fff" font-weight="700">3</text></g>
+<path class="b" d="M140 432 V720 H60 M760 184 V110 H860 M600 656 V740 H700" style="stroke-width:1.5;stroke-dasharray:4 5"/>
+<text x="20" y="760" class="f" font-size="16" letter-spacing="2" fill="#5F5A54">SLAB EDGE</text>
+<text x="820" y="100" class="f" font-size="16" letter-spacing="2" fill="#5F5A54">ROOF</text>
+<text x="660" y="770" class="f" font-size="16" letter-spacing="2" fill="#5F5A54">THRESHOLD</text>
+</svg>

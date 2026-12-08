@@ -10,7 +10,8 @@ export const prerender = false; // runs as a Vercel function
  *   ENQUIRY_FROM     — e.g. "ENSŌ website <web@ensobuilders.es>"
  */
 const REQUIRED: Record<string, string[]> = {
-  project: ['profile', 'location', 'scope', 'budget', 'status', 'name', 'email', 'phone', 'consent'],
+  project: ['scope', 'location', 'name', 'email', 'consent'],
+  quick: ['scope', 'name', 'email', 'consent'],
   partner: ['agency', 'listing', 'location', 'objective', 'urgency', 'name', 'email', 'phone', 'consent'],
 };
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -27,7 +28,8 @@ export const POST: APIRoute = async ({ request }) => {
 
   if (String(data.get('website') ?? '').trim()) return reply(true); // honeypot: pretend success
 
-  const variant = data.get('form') === 'partner' ? 'partner' : 'project';
+  const f = String(data.get('form') ?? '');
+  const variant = f === 'partner' || f === 'quick' ? f : 'project';
   const fields = Object.fromEntries([...data.entries()].filter(([k]) => !['website', 'form'].includes(k)).map(([k, v]) => [k, String(v).trim().slice(0, 4000)]));
   const missing = REQUIRED[variant].filter((k) => !fields[k]);
   if (missing.length) return reply(false, 422, `missing: ${missing.join(', ')}`);
@@ -38,7 +40,7 @@ export const POST: APIRoute = async ({ request }) => {
   const from = import.meta.env.ENQUIRY_FROM ?? process.env.ENQUIRY_FROM;
   if (!key || !to || !from) { console.error('Enquiry received but email is not configured', fields); return reply(false, 500, 'not configured'); }
 
-  const tag = variant === 'partner' ? `PARTNER · ${fields.agency}` : `${fields.budget} · ${fields.scope} · ${fields.location}`;
+  const tag = variant === 'partner' ? `PARTNER · ${fields.agency}` : [fields.scope, fields.location, fields.budget].filter(Boolean).join(' · ');
   const rows = Object.entries(fields).map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#5F5A54;vertical-align:top">${esc(k)}</td><td style="padding:6px 0">${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('');
 
   const res = await fetch('https://api.resend.com/emails', {

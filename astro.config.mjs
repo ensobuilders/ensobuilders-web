@@ -15,7 +15,7 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/partners') && !page.includes('/thank-you'),
+      filter: (page) => !['/partners', '/thank-you', '/legal-notice', '/privacy-policy'].some((p) => page.includes(p)),
       
     }),
   ],

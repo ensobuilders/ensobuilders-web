@@ -21,10 +21,11 @@ npm run build
 ## Variables de entorno (Vercel → Settings → Environment Variables)
 | Variable | Valor |
 | --- | --- |
-| `RESEND_API_KEY` | clave de resend.com |
-| `ENQUIRY_TO` | info@ensobuilders.es |
-| `ENQUIRY_FROM` | `ENSŌ website <web@ensobuilders.es>` |
-| `SITE_URL` | https://ensobuilders.es (opcional) |
+| `SMTP_USER` | info@ensobuilders.es (buzón DonDominio, dirección completa) |
+| `SMTP_PASS` | contraseña de ese buzón |
+| `SMTP_HOST` | smtp.dondominio.com (opcional, es el valor por defecto) |
+| `SMTP_PORT` | 587 (opcional, por defecto) |
+| `ENQUIRY_TO` | buzón que recibe las solicitudes (opcional, por defecto SMTP_USER) |
 
 ## Pendiente antes de publicar
 - [ ] Aviso legal y privacidad: razón social, CIF, domicilio (revisión de abogado).

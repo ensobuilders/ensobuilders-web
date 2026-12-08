@@ -4,6 +4,8 @@ import SectionHead from '../components/SectionHead.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Frame from '../components/Frame.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { Image } from 'astro:assets';
+import tiling from '../assets/tiling.jpg';
 import { method as t } from '../content/site';
 const howto = {
   '@type': 'HowTo',
@@ -31,6 +33,13 @@ const howto = {
         </li>
       ))}
     </ol>
+  </section>
+  <section class="wrap pb-24 md:pb-32 grid gap-10 md:grid-cols-12 items-end">
+    <figure class="md:col-span-7 reveal">
+      <Image src={tiling} alt="Visualisation of natural stone floor tiles being laid and levelled during a renovation" widths={[640, 960, 1280]} sizes="(min-width:768px) 58vw, 100vw" class="w-full object-cover aspect-[4/5] md:aspect-[5/4]" />
+      <figcaption class="mt-2 label !text-[.6rem] text-grey-deep">Visualisation · Construction stage</figcaption>
+    </figure>
+    <p class="md:col-span-4 md:col-start-9 text-lg text-grey-deep reveal">Every floor is set out from a drawing and levelled as it is laid. Every pipe is tested and photographed before it is covered. That is what “resolved before it is built” means on site.</p>
   </section>
   <section class="bg-sand"><div class="wrap py-24 md:py-32 grid gap-10 md:grid-cols-12">
     <div class="md:col-span-6 reveal"><SectionHead label={t.change.label} h2={t.change.h2} /></div>
